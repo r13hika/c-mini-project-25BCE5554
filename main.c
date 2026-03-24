@@ -7,7 +7,6 @@
 #define LOW_STOCK_THRESHOLD 5
 #define FILE_NAME "inventory.txt"
 
-// --- Structure Definition ---
 struct Product {
     int productID;
     char name[50];
