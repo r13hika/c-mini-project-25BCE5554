@@ -1,8 +1,3 @@
-/*
-Project Title: Inventory Management System with Low-Stock Alert
-Student Name: [Your Name]
-Register No: [Your Reg No]
-*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,35 +11,31 @@ Register No: [Your Reg No]
 struct Product {
     int productID;
     char name[50];
-    char category[30]; // NEW: Added category feature
+    char category[30]; 
     float price;
     int quantity;
 };
 
-// Global Array to hold inventory in memory
 struct Product inventory[MAX_PRODUCTS];
 int productCount = 0;
 
-// --- Function Prototypes ---
 void addProduct();
 void updateStock();
 void deleteProduct();
 void searchProduct();
-void filterByCategory(); // NEW
-void sortInventory();    // NEW
+void filterByCategory(); 
+void sortInventory();    
 void showLowStock();
 void calculateTotalValue();
 void saveToFile();
 void loadFromFile();
 void clearInputBuffer();
 int findProductIndex(int id);
-void displayAllProducts(); // Helper for sorting
+void displayAllProducts(); 
 
-// --- Main Menu ---
 int main() {
     int choice;
 
-    // Load existing data from file when program starts
     loadFromFile();
 
     while (1) {
@@ -53,8 +44,8 @@ int main() {
         printf("2. Update Stock\n");
         printf("3. Delete Product\n");
         printf("4. Search Product by ID\n");
-        printf("5. Filter by Category\n");       // NEW
-        printf("6. Sort Inventory\n");           // NEW
+        printf("5. Filter by Category\n");       
+        printf("6. Sort Inventory\n");          
         printf("7. Low-Stock Report\n");
         printf("8. Show Total Inventory Value\n");
         printf("9. Exit & Save\n");
@@ -86,7 +77,6 @@ int main() {
     return 0;
 }
 
-// --- Utility Functions ---
 
 void clearInputBuffer() {
     int c;
@@ -113,7 +103,6 @@ void displayAllProducts() {
     }
 }
 
-// --- Core Features ---
 
 void addProduct() {
     if (productCount >= MAX_PRODUCTS) {
@@ -135,7 +124,7 @@ void addProduct() {
         return;
     }
 
-    clearInputBuffer(); // Clear newline before reading strings
+    clearInputBuffer(); 
     printf("Enter Product Name: ");
     scanf(" %49[^\n]", newProd.name); 
 
@@ -238,7 +227,6 @@ void searchProduct() {
     }
 }
 
-// NEW: Filter by Category Function
 void filterByCategory() {
     if (productCount == 0) {
         printf("\nInventory is empty.\n");
@@ -258,8 +246,6 @@ void filterByCategory() {
     printf("--------------------------------------------------\n");
     
     for (int i = 0; i < productCount; i++) {
-        // strcasecmp allows for case-insensitive comparison, but standard C uses strcmp.
-        // We will use standard strcmp to ensure compatibility with all compilers.
         if (strcmp(inventory[i].category, searchCat) == 0) {
             printf("%-5d | %-15s | Rs.%-7.2f | %-8d\n", 
                    inventory[i].productID, inventory[i].name, 
@@ -273,7 +259,6 @@ void filterByCategory() {
     }
 }
 
-// NEW: Sort Inventory Function (Using Bubble Sort)
 void sortInventory() {
     if (productCount < 2) {
         printf("\nNot enough products to sort.\n");
@@ -292,8 +277,6 @@ void sortInventory() {
         printf("Invalid choice.\n");
         return;
     }
-
-    // Bubble Sort Algorithm
     for (int i = 0; i < productCount - 1; i++) {
         for (int j = 0; j < productCount - i - 1; j++) {
             int swapNeeded = 0;
@@ -344,7 +327,6 @@ void calculateTotalValue() {
     printf("Total Value: Rs.%.2f\n", totalValue);
 }
 
-// --- File Handling ---
 
 void saveToFile() {
     FILE *file = fopen(FILE_NAME, "w");
@@ -354,7 +336,6 @@ void saveToFile() {
     }
 
     for (int i = 0; i < productCount; i++) {
-        // Now writing 5 pieces of data including category
         fprintf(file, "%d;%s;%s;%.2f;%d\n", 
                 inventory[i].productID, inventory[i].name, 
                 inventory[i].category, inventory[i].price, 
@@ -367,11 +348,10 @@ void saveToFile() {
 void loadFromFile() {
     FILE *file = fopen(FILE_NAME, "r");
     if (file == NULL) {
-        return; // File doesn't exist yet
+        return;
     }
 
     productCount = 0;
-    // Reading 5 pieces of data
     while (fscanf(file, "%d;%49[^;];%29[^;];%f;%d\n", 
            &inventory[productCount].productID, 
            inventory[productCount].name, 
